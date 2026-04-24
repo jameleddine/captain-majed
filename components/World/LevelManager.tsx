@@ -103,7 +103,7 @@ const GameEntity: React.FC<{ data: GameObject }> = React.memo(({ data }) => {
 });
 
 export const LevelManager: React.FC = () => {
-    const { status, speed, collectGem, collectLetter, collectedLetters, laneCount, setDistance, openShop, level } = useStore();
+    const { status, speed, collectGem, collectLetter, collectedLetters, laneCount, setDistance, openShop, level, advanceLevel } = useStore();
     const objectsRef = useRef<GameObject[]>([]);
     const [renderTrigger, setRenderTrigger] = useState(0);
     const distanceTraveled = useRef(0);
@@ -171,6 +171,7 @@ export const LevelManager: React.FC = () => {
                         audio.playLetterCollect();
                         obj.active = false;
                     } else if (obj.type === ObjectType.STADIUM_GATE) {
+                        advanceLevel();
                         openShop();
                         obj.active = false;
                     }
@@ -191,7 +192,7 @@ export const LevelManager: React.FC = () => {
             let newObj: GameObject | null = null;
 
             if (distanceTraveled.current > nextLetterDistance.current) {
-                const target = ['M','A','J','E','D','!'];
+                const target = ['J','A','M','E','L','!'];
                 const availableIndices = target.map((_, i) => i).filter(i => !collectedLetters.includes(i));
                 if (availableIndices.length > 0) {
                     const idx = availableIndices[Math.floor(Math.random() * availableIndices.length)];

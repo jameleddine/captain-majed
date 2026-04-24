@@ -100,8 +100,8 @@ const ShopScreen: React.FC = () => {
 };
 
 export const HUD: React.FC = () => {
-  const { score, lives, maxLives, collectedLetters, status, level, restartGame, startGame, gemsCollected, distance, isImmortalityActive, speed } = useStore();
-  const target = ['M', 'A', 'J', 'E', 'D', '!'];
+  const { score, lives, maxLives, collectedLetters, status, level, restartGame, startGame, gemsCollected, distance, isImmortalityActive, speed, hasImmortality } = useStore();
+  const target = ['J', 'A', 'M', 'E', 'L', '!'];
   const colors = ['#ffffff', '#3b82f6', '#ffffff', '#3b82f6', '#ffffff', '#ef4444'];
 
   const containerClass = "absolute inset-0 pointer-events-none flex flex-col justify-between p-4 md:p-8 z-50 font-anime";
@@ -116,7 +116,7 @@ export const HUD: React.FC = () => {
               <div className="flex flex-col items-center max-w-lg w-full scale-in animate-in duration-500">
                   <div className="relative mb-[-40px] z-10">
                       <h1 className="text-6xl md:text-9xl text-white font-anime tracking-tighter drop-shadow-[4px_4px_0_#ef4444] text-center italic">
-                        MAJED!
+                        JAMEL!
                       </h1>
                       <div className="bg-blue-600 text-white px-4 py-1 text-xl md:text-2xl rotate-[-2deg] inline-block absolute bottom-[-10px] right-0 shadow-xl font-anime">
                         HERO ROAD
@@ -125,7 +125,7 @@ export const HUD: React.FC = () => {
 
                   <div className="bg-white/90 p-8 rounded-[40px] shadow-2xl border-4 border-blue-500 w-full flex flex-col items-center pt-16">
                       <p className="text-blue-900 font-bold mb-8 text-center text-sm md:text-base font-sans px-4 uppercase tracking-widest">
-                        Help Majed dribble through obstacles and reach the legendary stadium! 
+                        Help Jamel dribble through obstacles and reach the legendary stadium! 
                       </p>
                       
                       <button 
@@ -135,9 +135,10 @@ export const HUD: React.FC = () => {
                           START THE MATCH!
                       </button>
 
-                      <div className="mt-6 flex space-x-4">
-                         <div className="flex items-center text-xs text-blue-900/60 font-sans font-bold"><Zap className="w-4 h-4 mr-1 text-yellow-500"/> ARROWS TO MOVE</div>
-                         <div className="flex items-center text-xs text-blue-900/60 font-sans font-bold"><ArrowUpCircle className="w-4 h-4 mr-1 text-blue-500"/> SPACE TO JUMP</div>
+                      <div className="mt-6 flex flex-wrap justify-center gap-4">
+                         <div className="flex items-center text-xs text-blue-900/60 font-sans font-bold uppercase"><Zap className="w-4 h-4 mr-1 text-yellow-500"/> ARROWS / SWIPE</div>
+                         <div className="flex items-center text-xs text-blue-900/60 font-sans font-bold uppercase"><ArrowUpCircle className="w-4 h-4 mr-1 text-blue-500"/> SPACE / TAP UP</div>
+                         <div className="flex items-center text-xs text-blue-900/60 font-sans font-bold uppercase"><Shield className="w-4 h-4 mr-1 text-purple-500"/> POWER BUTTON</div>
                       </div>
                   </div>
               </div>
@@ -236,7 +237,7 @@ export const HUD: React.FC = () => {
              </div>
         )}
 
-        {/* Majed Prompt */}
+        {/* Jamel Prompt */}
         <div className="absolute top-24 md:top-36 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
             <div className="flex space-x-2 md:space-x-4">
                 {target.map((char, idx) => {
@@ -246,7 +247,7 @@ export const HUD: React.FC = () => {
                         <div 
                             key={idx}
                             style={{
-                                color: isCollected ? 'white' : 'transparent',
+                                color: isCollected ? (color === '#ffffff' ? '#1e3a8a' : 'white') : 'rgba(255,255,255,0.2)',
                                 backgroundColor: isCollected ? color : 'rgba(0,0,0,0.4)',
                                 border: `4px solid ${isCollected ? 'white' : 'rgba(255,255,255,0.2)'}`,
                                 boxShadow: isCollected ? `0 8px 0 ${color}cc` : 'none'
@@ -261,13 +262,35 @@ export const HUD: React.FC = () => {
         </div>
 
         {/* Footer info */}
-        <div className="w-full flex justify-between items-end">
-             <div className="bg-white/80 px-4 py-2 rounded-full italic text-blue-900 border-2 border-blue-200">
-                FIELD: {Math.floor(distance)}m
+        <div className="w-full flex justify-between items-end pb-8 md:pb-0">
+             <div className="flex flex-col items-start gap-2">
+                <div className="bg-white/80 px-4 py-2 rounded-full italic text-blue-900 border-2 border-blue-200">
+                    FIELD: {Math.floor(distance)}m
+                </div>
+                {/* Mobile Ability Button */}
+                {hasImmortality && !isImmortalityActive && (
+                    <button 
+                        className="pointer-events-auto md:hidden w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center border-4 border-white shadow-xl active:scale-90 transition-transform"
+                        onClick={() => window.dispatchEvent(new Event('player-ability-trigger'))}
+                    >
+                        <Shield className="w-8 h-8 text-white" />
+                    </button>
+                )}
              </div>
-             <div className="flex items-center space-x-3 bg-yellow-400 px-6 py-2 rounded-2xl border-b-4 border-yellow-700 text-black shadow-lg">
-                 <Zap className="w-5 h-5 md:w-6 md:h-6 animate-bounce" fill="black" />
-                 <span className="text-xl md:text-2xl">SPEED {Math.round((speed / RUN_SPEED_BASE) * 100)}%</span>
+
+             <div className="flex flex-col items-end gap-2">
+                 <div className="flex items-center space-x-3 bg-yellow-400 px-6 py-2 rounded-2xl border-b-4 border-yellow-700 text-black shadow-lg">
+                    <Zap className="w-5 h-5 md:w-6 md:h-6 animate-bounce" fill="black" />
+                    <span className="text-xl md:text-2xl">SPEED {Math.round((speed / RUN_SPEED_BASE) * 100)}%</span>
+                 </div>
+                 
+                 {/* Mobile Jump Button */}
+                 <button 
+                    className="pointer-events-auto md:hidden w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center border-4 border-white shadow-xl active:scale-95 active:bg-blue-500 transition-all mb-4"
+                    onClick={() => window.dispatchEvent(new Event('player-jump-trigger'))}
+                 >
+                    <ArrowUpCircle className="w-10 h-10 text-white" />
+                 </button>
              </div>
         </div>
     </div>

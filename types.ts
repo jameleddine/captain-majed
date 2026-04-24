@@ -41,8 +41,8 @@ export const SPAWN_DISTANCE = 150;
 export const REMOVE_DISTANCE = 20;
 
 export const TEAM_COLORS = [
-    '#ffffff', // Majed Team White
-    '#3b82f6', // Majed Team Blue
+    '#ffffff', // Jamel Team White
+    '#3b82f6', // Jamel Team Blue
     '#ef4444', // Rival Team Red
 ];
 

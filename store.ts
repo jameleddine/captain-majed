@@ -42,7 +42,7 @@ interface GameState {
   activateImmortality: () => void;
 }
 
-const GEMINI_TARGET = ['M', 'A', 'J', 'E', 'D', '!'];
+const GEMINI_TARGET = ['J', 'A', 'M', 'E', 'L', '!'];
 const MAX_LEVEL = 3;
 
 export const useStore = create<GameState>((set, get) => ({
@@ -129,19 +129,12 @@ export const useStore = create<GameState>((set, get) => ({
         speed: nextSpeed
       });
 
-      // Check if full word collected
-      if (newLetters.length === GEMINI_TARGET.length) {
-        if (level < MAX_LEVEL) {
-            // Immediately advance level
-            // The Shop Portal will be spawned by LevelManager at the start of the new level
-            get().advanceLevel();
-        } else {
-            // Victory Condition
-            set({
-                status: GameStatus.VICTORY,
-                score: get().score + 5000
-            });
-        }
+      // Victory Condition check for Final Level
+      if (newLetters.length === GEMINI_TARGET.length && level === MAX_LEVEL) {
+          set({
+              status: GameStatus.VICTORY,
+              score: get().score + 5000
+          });
       }
     }
   },

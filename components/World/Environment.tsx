@@ -151,7 +151,31 @@ const Clouds: React.FC = () => {
             ))}
         </group>
     );
-}
+};
+
+const StadiumBackground: React.FC = () => {
+    return (
+      <group position={[0, 0, -220]}>
+          <mesh position={[0, 15, 0]}>
+              <boxGeometry args={[800, 50, 5]} />
+              <meshStandardMaterial color="#1e3a8a" />
+          </mesh>
+          {/* Spotlights */}
+          {[-150, -80, 80, 150].map((x, i) => (
+              <group key={i} position={[x, 40, 0]}>
+                  <mesh>
+                      <sphereGeometry args={[4, 16, 16]} />
+                      <meshBasicMaterial color="#ffffff" />
+                  </mesh>
+                  <mesh rotation={[0.4, 0, 0]} position={[0, -40, 20]}>
+                      <coneGeometry args={[15, 100, 32]} />
+                      <meshBasicMaterial color="#ffffff" transparent opacity={0.15} />
+                  </mesh>
+              </group>
+          ))}
+      </group>
+    );
+};
 
 export const Environment: React.FC = () => {
   const { laneCount } = useStore();
@@ -173,6 +197,7 @@ export const Environment: React.FC = () => {
       <GrassField />
       <AnimeSun />
       <Clouds />
+      <StadiumBackground />
 
       {/* Decorative Goalpost in the far distance */}
       <group position={[0, 0, -200]}>
